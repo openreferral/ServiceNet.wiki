@@ -50,13 +50,11 @@ A FieldName is simply a name of the object’s field e.g. /description.
 * currentValueDate - timestamp of current field change,
 * offeredValue- the conflict value,
 * offeredValueDate - timestamp of offered field change,
-* fieldName - name of the entity's field which holds value,
-* entityPath - a canonical name of the class,
 * state - a state of the conflict {pending, accepted, rejected},
 * stateDate - timestamp of last state change,
 * createdDate - timestamp of creation of the conflict
 
-# Detecting conflicts - Workflow
+# Detecting conflicts - workflow
 
 1. A new data set is uploaded to the ServiceNet.
 1. All created organizations are being passed to the Matching Algorithm and OrganizationMatches are created. The OrganizationMatche have to be extend by adding entities’ mappings which will map entities between organizations i.e. pairs of resource ids.
