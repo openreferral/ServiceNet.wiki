@@ -37,7 +37,7 @@ Represents differences in a particular field. It is bound to a specific entity (
 Each organization has a system account. When the data is uploaded or cron job has triggered, the organization compare itself (all entities) to other matched organizations. Every conflict detected at this phase is owned by that organization.
 
 ### A 'acceptedThisChange' list
-A list of all organizations that accepted this particular conflict by choosing offered value.
+A list of all organizations that applied an offered value of the conflict.
 
 ### EntityPath and FieldName
 Each entity is described by EntityPath which consist of superior entity names e.g. organization/service/serviceArea.
