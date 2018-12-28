@@ -20,14 +20,14 @@ entity Conflict {
   List<SystemAccount> acceptedThisChange,
   UUID resourceId,
   String currentValue,
-  Instant currentValueDate,
+  ZonedDateTime currentValueDate,
   String offeredValue,
-  Instant offeredValueDate,
+  ZonedDateTime offeredValueDate,
   String fieldName,
   String entityPath,
   ConflictStateEnum state,
-  Instant stateDate,
-  Instant createdDate
+  ZonedDateTime stateDate,
+  ZonedDateTime createdDate
 }
 ```
 Represents differences in a particular field. It is bound to a specific entity (resourceId) for a specific owner.
@@ -50,7 +50,7 @@ A FieldName is simply a name of the object’s field e.g. /description.
 * currentValueDate - timestamp of current field change,
 * offeredValue- the conflict value,
 * offeredValueDate - timestamp of offered field change,
-* state - a state of the conflict {pending, accepted, rejected},
+* state - a state of the conflict { PENDING, ACCEPTED, REJECTED },
 * stateDate - timestamp of last state change,
 * createdDate - timestamp of creation of the conflict
 
