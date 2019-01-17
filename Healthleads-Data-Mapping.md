@@ -33,7 +33,7 @@ Data can be provided in .json files as well.
 | transportation (string) | Transportation | transportation (string) |
 | latitude (double) | 37.23932 | latitude (double) |
 | longitude (double) | 12.3242342 | longitude (double) |
-| x_schedule (string) | Monday - Friday: 8 am - 4 pm <br> Saturday: 8 am - 3 pm <br> Sunday: CLOSED | **ignored** |
+| x_schedule (string) | Monday - Friday: 8 am - 4 pm <br> Saturday: 8 am - 3 pm <br> Sunday: CLOSED <br><br> Community Produce Program: <br> 1st and 3rd Thursday of each month, 12pm-1 pm <br> Food Assistance Program: <br> 3rd Tuesday of each month, 10am-12pm  <br><br>9 am- 5pm | **ignored** |
 
 # Organizations
 | **Healthleads field (type)**              | **Example value**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | **Mapped to (type)**                                                                                                                                                                                                                                                                                                                                     |
