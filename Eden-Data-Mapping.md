@@ -121,4 +121,4 @@ To ensure all required relationships between entities are set, each of them is l
 * Service has a reference to the Organization
 * Organization has a reference to the Location and the Source Document
 * Each OpeningHours has a reference to the RegularSchedule
-* RegularSchedule has a reference to the Serivce and Location
+* RegularSchedule has a reference to the Serivce
