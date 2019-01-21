@@ -1,0 +1,40 @@
+# Data Mapping
+| **LAAC field (type)**              | **Example value**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | **Mapped to (type)**                                                                                                                                                                                                                                                                                                                                     |
+|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Organization Name (string) | Organization Name | Organization.name (string)<br>Service.name + " - Service" (string)<br>Location.name + " - Location" (string) |
+| Contact Name (string) | John Smith | Contact.name (string) |
+| Phone (string) | (123) 123 - 4444 | Phone.number (string) |
+| Authored by (string) | Anonymous | **ignored** |
+| Authored on (string) | Mon, 01/21/2019 - 12:08 | Organization.yearIncorporated (LocalData) |
+| Address (string) | City, State  12341<br>County<br><br>Address<br>City, State 12342<br>Country<br><br>Address<br>Attention<br>City, State 12342<br>Country | PhysycalAddress (details below) |
+| Areas Served (string) | Area10, Area11, Area12, Area13 | Location.description (string) |
+| Description of Service Types (string) | Descrprion of service types | Service.description (string) |
+| Eligibility (string) | Description of eligibility             | eligibility (string) |
+| Intake method (string) | Intake method | **ignored** |
+| Legal Clinic Calendar URL (string) |  | **ignored** |
+| Legal Help Category (string) |  | **ignored** |
+| Legal Issues (string) |  | **ignored** |
+| Offers Legal Representation | Yes/No | **ignored** |
+| Organization Type (string) | Type | **ignored** |
+| Service Types (string) | Service type 1, Service type 2 | Service.type (string) |
+| Spoken Languages | Russian / Росси́я, Spanish / Español | Each language separated by ',' is saved as distinct Language entity |
+| Website (string) | www.org.com | Organziation.url (string) |
+| Who We Are (string) | Who we are | Organzation.description (string) |
+| ID | id-123 | Service.externalDbId (string)<br>Location.externalDbId (string)<br>Organization.externalDbId (string)<br>Contact.externalDbId (string)<br>ServiceAtLocation.externalDbId (string)<br> |
+
+# Physical Address Mapping
+PhysicallAddress entity can be mapped using below patterns. They must be delivered in one of those three forms.
+
+| **Supported address pattern**              | **Result entity**                                                                                                                                                                                                                                                                                                                                     |
+|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| City, State  12341<br>Country | city = "City"<br>stateProvince = "State"<br>postalCode = "12341"<br>country = "Country"<br>address1 = "N/A"<br>attention = null |
+| Address<br>City, State 12342<br>Country | city = "City"<br>stateProvince = "State"<br>postalCode = "12341"<br>country = "Country"<br>address1 = "Address"<br>attention = null |
+| Address<br>Attention<br>City, State 12342<br>Country | city = "City"<br>stateProvince = "State"<br>postalCode = "12341"<br>country = "Country"<br>address1 = "Address"<br>attention = "Attention" |
+
+# Entitites relatonships
+* Organization is related to Locaton and Service
+* Each Language is related to Service and Location
+* Physical Address is related to Location
+* Each Phone is related to Service and Location
+* Service At Location is related to Serive and Location
+* Eigibility is related to Service
