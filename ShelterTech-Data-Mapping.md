@@ -21,7 +21,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 | services          | An array of Service objects.                                                                                                                                       | Organization.services                       |
 | schedule          | [Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)                                                                                                                                                           | **ignore**                                      |
 | phones            | An array of [Phone](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#phone) objects.                                                                                                                                               | Every phone is assigned to the Organization |
-| address           | Address                                                                                                                                                            | Organization.location                       |
+| address           | [Address](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#dddress)                                                                                                                                                            | Organization.location                       |
 | notes             | An array of [Note](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#note) objects.                                                                                                                                          | **ignore**                                      |
 | categories        | An array of [Category](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#category) objects.                                                                                                                                      | **ignore**                                      |
 | ratings           | An empty array.                                                                                                                                                    | **ignore**                                      |
@@ -99,7 +99,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 # Eligibility
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
-|name|"Mental Illness", "Mental Illness"|**ignore**|
+|name|"Mental Illness", "Different Illness"|**ignore**|
 |id|123|**ignore**|
 
 # Category
@@ -111,10 +111,10 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |featured|false|**ignore**|
 
 # Additional information:
-ST - ShelterTech
-SN - ServiceNet
+ST - ShelterTech, SN - ServiceNet
 <br>
 * ST_Organization.Address is saved as SN_Organization.location, SN_Organization.location.physicalAddress and SN_Organization.location.postalAddress,
 * ST does not describe languages explicitly. They are hidden in notes or in descriptions. At this point we SN ignores them.
 * ST_Service.eligibility is a string mapped to SN_Eligibility,
 * ST_Service.eligibilities is a list of ST_Eligibilities and it isn't mapped to SN_Eligibility, because it is always set to null and conflicts with ST_Service.eligibility
+* ST_Address = SN_Location = SN_Location.allPrimitiveFields + SN_Location.PhysicalAddress + SN_Location.PostalAddress 
