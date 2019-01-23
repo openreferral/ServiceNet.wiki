@@ -18,13 +18,14 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |verified_at|2018-09-07T02:41:53.743Z|**ignore**|
 |website|https://companywebsite.org|Organization.url|
 |certified_at|2018-09-07T02:41:53.743Z|**ignore**|
-|services|An array of Service objects.|Organization.services|
+|services|An array of [Service](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping/_edit#services) objects.|Organization.services|
 |schedule|Schedule|**ignore**|
 |phones|An array of Phone objects.|Evry phone is assigned to the Organization|
 |address|Address|Organization.location|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |ratings|An empty array.|**ignore**|
+
 # Services
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
@@ -47,6 +48,20 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |eligibilities|An array of Eligibility objects.|**ignore**|
+
+# Schedule
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|id|626|**ignore**|
+|schedule_days|An array of ScheduleDays objects.|RegularSchedule.openingHours|
+
+# ScheduleDays
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|id|626|**ignore**|
+|day|Wednesday|OpeningHours.weekday|
+|opens_at|900|OpeningHours.opensAt|
+|closes_at|1300|OpeningHours.closesAt|
 
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
