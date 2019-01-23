@@ -25,6 +25,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 | notes             | An array of [Note](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#note) objects.                                                                                                                                          | **ignore**                                      |
 | categories        | An array of [Category](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#category) objects.                                                                                                                                      | **ignore**                                      |
 | ratings           | An empty array.                                                                                                                                                    | **ignore**                                      |
+
 ST_Organization.Address = SN_Organization.Location 
 
 
@@ -66,7 +67,8 @@ ST_Organization.Address = SN_Organization.Location
 | country        | "USA"               | PhysicalAddress.country, PostalAddress.country                  |
 | latitude       | "38.123456"         | Location.latitude                                               |
 | longitude      | "-120.123456"       | Location.longitude                                              |
-ST_Address = SN_Location = SN_Location.PhysicalAddress + SN_Location.PostalAddress ()
+
+**Note!** ST_Address = SN_Location = SN_Location.PhysicalAddress + SN_Location.PostalAddress ()
 # Schedule
 | Provider field | Example value       | Mapped to                                                       |
 |----------------|---------------------|-----------------------------------------------------------------|
