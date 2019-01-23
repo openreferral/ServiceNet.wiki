@@ -6,21 +6,21 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 # Organizations
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
-|alternate_name|SHORTNAME|Organization.alternateName|
+|alternate_name|"SHORTNAME"|Organization.alternateName|
 |certified|true|**ignore**|
-|email|info@example.com, https://facebook.com/example|Organization.email|
+|email|"info@example.com, https://facebook.com/example"|Organization.email|
 |id|159|Organization.externalDbId|
-|legal_status|Non-profit|Organization.legalStatus|
-|long_description|Nonprofit organization that promotes solar power for low-income homeowners, communties, and governments, including no-cost solar installations and job training.|Organization.description|
-|name|Power Alternatives|Organization.name|
-|short_description|Nonprofit organization that promotes alternatives.|**ignore**|
-|status|approved|Organization.active|
-|verified_at|2018-09-07T02:41:53.743Z|**ignore**|
-|website|https://companywebsite.org|Organization.url|
-|certified_at|2018-09-07T02:41:53.743Z|**ignore**|
+|legal_status|"Non-profit"|Organization.legalStatus|
+|long_description|"Nonprofit organization that promotes solar power for low-income homeowners, communties, and governments, including no-cost solar installations and job training."|Organization.description|
+|name|"Power Alternatives"|Organization.name|
+|short_description|"Nonprofit organization that promotes alternatives."|**ignore**|
+|status|"approved"|Organization.active|
+|verified_at|"2018-09-07T02:41:53.743Z"|**ignore**|
+|website|"https://companywebsite.org"|Organization.url|
+|certified_at|"2018-09-07T02:41:53.743Z"|**ignore**|
 |services|An array of [Service](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping/_edit#services) objects.|Organization.services|
 |schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|**ignore**|
-|phones|An array of Phone objects.|Evry phone is assigned to the Organization|
+|phones|An array of Phone objects.|Every phone is assigned to the Organization|
 |address|Address|Organization.location|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
@@ -29,25 +29,41 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 # Services
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
-|alternate_name|PAPHI|Service.alternateName|
-|application_process|To make an appointment in San Francisco, call […]|Service.applicationProcess|
+|alternate_name|"PAPHI"|Service.alternateName|
+|application_process|"To make an appointment in San Francisco, call […]"|Service.applicationProcess|
 |certified|false|Service.status|
-|eligibility|randomName, randomName2. If you don’t have insurance, they will try to help you get it. English & Spanish.|Service.eligibility|
-|email|info@example.com, https://facebook.com/example|Service.email|
-|fee|Insurance or sliding scale|Service.fees|
+|eligibility|"randomName, randomName2. If you don’t have insurance, they will try to help you get it. English & Spanish."|Service.eligibility|
+|email|"info@example.com, https://facebook.com/example"|Service.email|
+|fee|"Insurance or sliding scale"|Service.fees|
 |id|22|Service.externalDbId|
-|interpretation_services|Spanish|**ignore**|
-|long_description|Office Hours:\nMonday through Friday from 6:30am-1:00pm\nSaturday from 6:30am-12:00pm\nOffice closed first and third Monday of the month.|Service.description|
-|name|Job Placement|Service.name|
-|required_documents|No documentation required|Service.docs|
-|url|http://www.companywebsite.org/locationsStockton.html|Service.url|
-|verified_at|2018-01-03T21:39:14.414Z|**ignore**|
+|interpretation_services|"Spanish"|**ignore**|
+|long_description|"Office Hours:\nMonday through Friday from 6:30am-1:00pm\nSaturday from 6:30am-12:00pm\nOffice closed first and third Monday of the month."|Service.description|
+|name|"Job Placement"|Service.name|
+|required_documents|"No documentation required"|Service.docs|
+|url|"http://www.companywebsite.org/locationsStockton.html"|Service.url|
+|verified_at|"2018-01-03T21:39:14.414Z"|**ignore**|
 |wait_time|"Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"|Service.waitTime|
-|certified_at|2018-01-03T21:39:14.414Z|**ignore**|
+|certified_at|"2018-01-03T21:39:14.414Z"|**ignore**|
 |schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|Service.regularSchedule|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |eligibilities|An array of Eligibility objects.|**ignore**|
+
+# Address
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|id|626|Location.externalDbId|
+|attention|null|PhysicalAddress.attention, PostalAddress.attention|
+|address_1|"1234 Ocean Avenue"|Location.name, PhysicalAddress.address1, PostalAddress.address1|
+|address_2|"City Name"||
+|address_3|"CA"||
+|address_4|"12345"||
+|city|"City Name"|PhysicalAddress.city, PostalAddress.city|
+|state_province|"CA"|PhysicalAddress.stateProvince, PostalAddress.stateProvince|
+|postal_code|"12345"|PhysicalAddress.postalCode, PostalAddress.postalCode|
+|country|"USA"|PhysicalAddress.country, PostalAddress.country|
+|latitude|"38.123456"|Location.latitude|
+|longitude|"-120.123456"|Location.longitude|
 
 # Schedule
 |**Provider field**|**Example value**|**Mapped to**|
@@ -59,7 +75,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
 |id|626|**ignore**|
-|day|Wednesday|OpeningHours.weekday|
+|day|"Wednesday" etc.|OpeningHours.weekday|
 |opens_at|900|OpeningHours.opensAt|
 |closes_at|1300|OpeningHours.closesAt|
 
