@@ -21,7 +21,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |services|An array of [Service](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping/_edit#services) objects.|Organization.services|
 |schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|**ignore**|
 |phones|An array of Phone objects.|Every phone is assigned to the Organization|
-|address|Address|Organization.location|
+|address|[Address](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#address)|Organization.location|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |ratings|An empty array.|**ignore**|
