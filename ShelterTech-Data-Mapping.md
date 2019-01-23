@@ -8,13 +8,13 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
 | alternate_name    | "SHORTNAME"                                                                                                                                                        | Organization.alternateName                  |
 | certified         | true                                                                                                                                                               | **ignore**                                      |
-| email             | "info@example.com, https://facebook.com/example"                                                                                                                   | Organization.email                          |
+| email             | "info@example.com, https://facebook.com/example"                                                                                                                   |If the string is blank, Organization.email is set to null. If string contains at least one valid e-mail address, it is assigned to Organization.email. Any other address or link are skipped.                         |
 | id                | 159                                                                                                                                                                | Organization.externalDbId                   |
 | legal_status      | "Non-profit"                                                                                                                                                       | Organization.legalStatus                    |
 | long_description  | "Nonprofit organization that promotes solar power for low-income homeowners, communties, and governments, including no-cost solar installations and job training." | Organization.description                    |
 | name              | "Power Alternatives"                                                                                                                                               | Organization.name                           |
-| short_description | "Nonprofit organization that promotes alternatives."                                                                                                               | igno**ignore**re                                      |
-| status            | "approved"                                                                                                                                                         | Organization.active                         |
+| short_description | "Nonprofit organization that promotes alternatives."                                                                                                               | **ignore**                                      |
+| status            | "approved"                                                                                                                                                         | When status is set to "approved" Organization.active is set to true. Otherwise, Organization.active is set to false.|
 | verified_at       | "2018-09-07T02:41:53.743Z"                                                                                                                                         | **ignore**                                      |
 | website           | "https://companywebsite.org"                                                                                                                                       | Organization.url                            |
 | certified_at      | "2018-09-07T02:41:53.743Z"                                                                                                                                         | **ignore**                                      |
@@ -33,7 +33,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|
 | alternate_name          | "PAPHI"                                                                                                                                     | Service.alternateName      |
 | application_process     | "To make an appointment in San Francisco, call […]"                                                                                         | Service.applicationProcess |
-| certified               | false                                                                                                                                       | Service.status             |
+| certified               | false                                                                                                                                       | If certified then Service.status is set to "Certified". Otherwise, Service.status is set to "Non-certified".       |
 | eligibility             | "randomName, randomName2. If you don’t have insurance, they will try to help you get it. English & Spanish."                                | Service.eligibility        |
 | email                   | "info@example.com, https://facebook.com/example"                                                                                            | Service.email              |
 | fee                     | "Insurance or sliding scale"                                                                                                                | Service.fees               |
@@ -77,9 +77,9 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 | Provider field | Example value       | Mapped to                                                       |
 |----------------|---------------------|-----------------------------------------------------------------|
 |id              |626                  |**ignore**                                                       |
-|day             |"Wednesday" etc.     |OpeningHours.weekday                                             |
-|opens_at        |900                  |OpeningHours.opensAt                                             |
-|closes_at       |1300                 |OpeningHours.closesAt                                            |
+|day             |"Wednesday" etc.     | Mapped to proper number of OpeningHours.weekday (assuming that possible values are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)                                             |
+|opens_at        |900                  |Formatted to "hh:mm" and set to OpeningHours.opensAt                                             |
+|closes_at       |1300                 |Formatted to "hh:mm" and set to OpeningHours.closesAt                                            |
 
 # Phone
 |**Provider field**|**Example value**|**Mapped to**|
@@ -88,7 +88,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |number|"(123) 123-1234"|Phone.number|
 |extension|"11"|Phone.extension|
 |service_type|"Ext 501"|Phone.type|
-|country_code|"US"|Phone.language|
+|country_code|"US"|If country_code is set to "US" Phone.language is set to "en". Otherwise, language is null.|
 
 # Note
 |**Provider field**|**Example value**|**Mapped to**|
@@ -110,7 +110,11 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |top_level|false|**ignore**|
 |featured|false|**ignore**|
 
-# Entities relationships
-To ensure all required relationships between entities are set, each of them is listed below.<br>
+# Additional information:
+ST - ShelterTech
+SN - ServiceNet
 <br>
-* 
+* ST_Organization.Address is saved as SN_Organization.location, SN_Organization.location.physicalAddress and SN_Organization.location.postalAddress,
+* ST does not describe languages explicitly. They are hidden in notes or in descriptions. At this point we SN ignores them.
+* ST_Service.eligibility is a string mapped to SN_Eligibility,
+* ST_Service.eligibilities is a list of ST_Eligibilities and it isn't mapped to SN_Eligibility, because it is always set to null and conflicts with ST_Service.eligibility
