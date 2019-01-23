@@ -19,7 +19,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |website|https://companywebsite.org|Organization.url|
 |certified_at|2018-09-07T02:41:53.743Z|**ignore**|
 |services|An array of [Service](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping/_edit#services) objects.|Organization.services|
-|schedule|Schedule|**ignore**|
+|schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|**ignore**|
 |phones|An array of Phone objects.|Evry phone is assigned to the Organization|
 |address|Address|Organization.location|
 |notes|An array of Note objects.|**ignore**|
@@ -44,7 +44,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |verified_at|2018-01-03T21:39:14.414Z|**ignore**|
 |wait_time|"Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"|Service.waitTime|
 |certified_at|2018-01-03T21:39:14.414Z|**ignore**|
-|schedule|[Schedule](Schedule)|Service.regularSchedule|
+|schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|Service.regularSchedule|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |eligibilities|An array of Eligibility objects.|**ignore**|
@@ -53,7 +53,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
 |id|626|**ignore**|
-|schedule_days|An array of ScheduleDays objects.|RegularSchedule.openingHours|
+|schedule_days|An array of [ScheduleDays](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#scheduledays) objects.|RegularSchedule.openingHours|
 
 # ScheduleDays
 |**Provider field**|**Example value**|**Mapped to**|
