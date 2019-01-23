@@ -25,28 +25,30 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |ratings|An empty array.|**ignore**|
-# Organizations
+# Services
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
-|alternate_name|||
-|alternate_name|||
-|alternate_name|||
-|alternate_name|||
-|alternate_name|||
+|alternate_name|PAPHI|Service.alternateName|
+|application_process|To make an appointment in San Francisco, call […]|Service.applicationProcess|
+|certified|false|Service.status|
+|eligibility|randomName, randomName2. If you don’t have insurance, they will try to help you get it. English & Spanish.|Service.eligibility|
+|email|info@example.com, https://facebook.com/example|Service.email|
+|fee|Insurance or sliding scale|Service.fees|
+|id|22|Service.externalDbId|
+|interpretation_services|Spanish|**ignore**|
+|long_description|Office Hours:\nMonday through Friday from 6:30am-1:00pm\nSaturday from 6:30am-12:00pm\nOffice closed first and third Monday of the month.|Service.description|
+|name|Job Placement|Service.name|
+|required_documents|No documentation required|Service.docs|
+|url|http://www.companywebsite.org/locationsStockton.html|Service.url|
+|verified_at|2018-01-03T21:39:14.414Z|**ignore**|
+|wait_time|"Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"|Service.waitTime|
+|certified_at|2018-01-03T21:39:14.414Z|**ignore**|
+|schedule|Schedule|Service.regularSchedule|
+|notes|An array of Note objects.|**ignore**|
+|categories|An array of Category objects.|**ignore**|
+|eligibilities|An array of Eligibility objects.|**ignore**|
 
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
 <br>
-* Each Language has a reference to the Service and Location
-* Eligibility has a reference to the Service
-* Each Phone has a reference to the Service
-* PhysicalAddress has a reference to the Location
-* PostalAddress has a reference to the Location
-* Service has a reference to the Organization
-* Organization has a reference to the Location and the Source Document
-* Each OpeningHours has a reference to the RegularSchedule
-* RegularSchedule has a reference to the Serivce or Location
-* Funding has a reference to the Service or Location
-* Each Contact has a reference to the Service or Organization
-* Each Program has a reference to the Organization
-* HolidaySchedule has reference to the Service or Location
+* 
