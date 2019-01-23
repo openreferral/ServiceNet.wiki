@@ -55,9 +55,9 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |id|626|Location.externalDbId|
 |attention|null|PhysicalAddress.attention, PostalAddress.attention|
 |address_1|"1234 Ocean Avenue"|Location.name, PhysicalAddress.address1, PostalAddress.address1|
-|address_2|"City Name"||
-|address_3|"CA"||
-|address_4|"12345"||
+|address_2|"City Name"|**ignore**|
+|address_3|"CA"|**ignore**|
+|address_4|"12345"|**ignore**|
 |city|"City Name"|PhysicalAddress.city, PostalAddress.city|
 |state_province|"CA"|PhysicalAddress.stateProvince, PostalAddress.stateProvince|
 |postal_code|"12345"|PhysicalAddress.postalCode, PostalAddress.postalCode|
@@ -79,6 +79,12 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |opens_at|900|OpeningHours.opensAt|
 |closes_at|1300|OpeningHours.closesAt|
 
+# Phone
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|id|1780||
+|id|1780||
+|id|1780||
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
 <br>
