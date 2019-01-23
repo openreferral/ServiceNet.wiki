@@ -44,7 +44,7 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |verified_at|2018-01-03T21:39:14.414Z|**ignore**|
 |wait_time|"Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"|Service.waitTime|
 |certified_at|2018-01-03T21:39:14.414Z|**ignore**|
-|schedule|Schedule|Service.regularSchedule|
+|schedule|[Schedule](Schedule)|Service.regularSchedule|
 |notes|An array of Note objects.|**ignore**|
 |categories|An array of Category objects.|**ignore**|
 |eligibilities|An array of Eligibility objects.|**ignore**|
