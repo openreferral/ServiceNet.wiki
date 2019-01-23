@@ -20,10 +20,10 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |certified_at|"2018-09-07T02:41:53.743Z"|**ignore**|
 |services|An array of [Service](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping/_edit#services) objects.|Organization.services|
 |schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|**ignore**|
-|phones|An array of Phone objects.|Every phone is assigned to the Organization|
+|phones|An array of [Phone](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#phone) objects.|Every phone is assigned to the Organization|
 |address|[Address](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#address)|Organization.location|
-|notes|An array of Note objects.|**ignore**|
-|categories|An array of Category objects.|**ignore**|
+|notes|An array of [Note](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#note)  objects.|**ignore**|
+|categories|An array of [Category](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#category) objects.|**ignore**|
 |ratings|An empty array.|**ignore**|
 
 # Services
@@ -45,9 +45,9 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 |wait_time|"Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"|Service.waitTime|
 |certified_at|"2018-01-03T21:39:14.414Z"|**ignore**|
 |schedule|[Schedule](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#schedule)|Service.regularSchedule|
-|notes|An array of Note objects.|**ignore**|
-|categories|An array of Category objects.|**ignore**|
-|eligibilities|An array of Eligibility objects.|**ignore**|
+|notes|An array of [Note](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#note)  objects.|**ignore**|
+|categories|An array of [Category](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#category) objects.|**ignore**|
+|eligibilities|An array of [Eligibility](https://github.com/benetech/ServiceNet/wiki/ShelterTech-Data-Mapping#eligibility) objects.|**ignore**|
 
 # Address
 |**Provider field**|**Example value**|**Mapped to**|
@@ -82,9 +82,32 @@ Data can be provided in .json files as well and uploaded using 'Upload data' vie
 # Phone
 |**Provider field**|**Example value**|**Mapped to**|
 |------------------|-----------------|-------------|
-|id|1780||
-|id|1780||
-|id|1780||
+|id|1780|**ignore**|
+|number|"(123) 123-1234"|Phone.number|
+|extension|"11"|Phone.extension|
+|service_type|"Ext 501"|Phone.type|
+|country_code|"US"|Phone.language|
+
+# Note
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|id|123|**ignore**|
+|note| "Apply in person Wed 4-6:45pm.  If accepted, you will be mailed card which you must bring with you to pick up food every Wed.  You must live in zip code 12345, 12345, 12345, or 12345. Must bring ID."|**ignore**|
+
+# Eligibility
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|name|"Mental Illness", "Mental Illness"|**ignore**|
+|id|123|**ignore**|
+
+# Category
+|**Provider field**|**Example value**|**Mapped to**|
+|------------------|-----------------|-------------|
+|name|"Technology"|**ignore**|
+|id|123|**ignore**|
+|top_level|false|**ignore**|
+|featured|false|**ignore**|
+
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
 <br>
