@@ -124,3 +124,28 @@ To ensure all required relationships between entities are set, each of them is l
 * Organization has a reference to the Location and the Source Document
 * Each OpeningHours has a reference to the RegularSchedule
 * RegularSchedule has a reference to the Serivce
+
+# Confidential records
+**If the record is marked as confidential, it will not be persisted in the database. However for some fields, the record is never marked as a confidential, but its parent is instead. Below it's described when a record is considered as a confidential, based on already parsed ServiceNet objects:**
+* AccessibilityForDisabilities - won't be saved if ICarolAccessibility is confidential
+* PhysicalAddress - won't be saved if ICarolContactDetails is confidential
+* PostalAddress - won't be saved if ICarolContactDetails is confidential
+* Location - won't be saved if ICarolContactDetails is confidential
+* Phone - won't be saved if ICarolContactDetails is confidential
+* Organization - won't be saved if ICarolAgency is confidential
+* Service - won't be saved if ICarolProgram is confidential
+* Eligibility - won't be saved if ICarolProgram is confidential
+* OpeningHours - won't be saved if ICarolDay (element of ICarolHours.days) is confidential or if ICarolHours is confidential
+* Language - won't be saved if ICarolProgram is confidential
+
+<br>
+
+**Additionally, if a record is not marked as confidential, but its fields are:**
+* Organization.name - will be null if the mapped element of ICarolAgency.names is confidential
+* Organization.alternateName - will be null if the mapped element of ICarolAgency.names is confidential
+* Organization.email - will be null if the mapped element of ICarolAgency.contactDetails is confidential
+* Organization.url - will be null if the mapped element of ICarolAgency.contactDetails is confidential
+* Service.name - will be null if the mapped element of ICarolProgram.names is confidential
+* Service.alternateName - will be null if the mapped element of ICarolProgram.names is confidential
+* Service.email - will be null if the mapped element of ICarolProgram.contactDetails is confidential
+* Service.url - will be null if the mapped element of ICarolProgram.contactDetails is confidential
