@@ -115,6 +115,7 @@ Additionally, the data is persisted in an established order - Sites are mapped t
 A parsed data should respect all restrictions described below. If a part of the data does not apply to these rules, it should not be persisted. 
 <br>
 <br>
+
 | **Field** | **Restrictions** |
 |-----------|------------------|
 |agency.contactDetails.contact.number|not blank|
