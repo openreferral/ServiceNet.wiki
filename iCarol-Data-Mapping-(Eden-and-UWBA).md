@@ -111,6 +111,26 @@ Additionally, the data is persisted in an established order - Sites are mapped t
 | coverageNote                    | "CA - Alameda County"                                                                                                                         | **ignored**                                                                                                                                                                                                                                                               |
 | verificationExpired             | 2017-10-09T07:00:00Z                                                                                                                         | **ignored**                                                                                                                                                                                                                                                               |
 | isLinkOnly     | false                                                                                                                                             | **ignored**                                               |
+# Restrictions
+A parsed data should respect all restrictions described below. If a part of the data does not apply to these rules, it should not be persisted. 
+<br>
+<br>
+| **Field** | **Restrictions** |
+|-----------|------------------|
+|agency.contactDetails.contact.number|not blank|
+|agency.hours.day.dayOfWeek|not blank|
+|agency.status|not blank|
+|program.contactDetails.contact.line1|not blank|
+|program.contactDetails.contact.city|not blank|
+|program.contactDetails.contact.stateProvince|not blank|
+|program.contactDetails.contact.number|not blank|
+|program.hours.day.dayOfWeek|not blank|
+|program.eligibility|not blank|
+|site.contactDetails.contact.line1|not blank|
+|site.contactDetails.contact.city|not blank|
+|site.contactDetails.contact.stateProvince|not blank|
+|site.accessibility.disabled|not blank|
+
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
 <br>
