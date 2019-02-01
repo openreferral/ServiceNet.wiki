@@ -5,11 +5,11 @@
 | Contact Name (string) | John Smith | Contact.name (string) |
 | Phone (string) | (123) 123 - 4444 | Phone.number (string) |
 | Authored by (string) | Anonymous | **ignored** |
-| Authored on (string) | Mon, 01/21/2019 - 12:08 | Organization.yearIncorporated (LocalData) |
+| Authored on (string) | Mon, 01/21/2019 - 12:08 | Parsed with "EEE, MM/dd/yyyy - HH:mm" format to Organization.yearIncorporated (LocalData) |
 | Address (string) | City, State  12341<br>County<br><br>Address<br>City, State 12342<br>Country<br><br>Address<br>Attention<br>City, State 12342<br>Country | PhysycalAddress (details below) |
 | Areas Served (string) | Area10, Area11, Area12, Area13 | Location.description (string) |
 | Description of Service Types (string) | Descrprion of service types | Service.description (string) |
-| Eligibility (string) | Description of eligibility             | eligibility (string) |
+| Eligibility (string) | Description of eligibility             | Eligibility.eligibility (string) |
 | Intake method (string) | Intake method | **ignored** |
 | Legal Clinic Calendar URL (string) |  | **ignored** |
 | Legal Help Category (string) |  | **ignored** |
@@ -17,10 +17,10 @@
 | Offers Legal Representation | Yes/No | **ignored** |
 | Organization Type (string) | Type | **ignored** |
 | Service Types (string) | Service type 1, Service type 2 | Service.type (string) |
-| Spoken Languages | Russian / Росси́я, Spanish / Español | Each language separated by ',' is saved as distinct Language entity |
-| Website (string) | www.org.com | Organziation.url (string) |
+| Spoken Languages | Russian / Росси́я, Spanish / Español | Each language separated by ',' is saved as distinct Language entity (with value mapped to Language.language) |
+| Website (string) | www.org.com | Organization.url (string) |
 | Who We Are (string) | Who we are | Organzation.description (string) |
-| ID | id-123 | Service.externalDbId (string)<br>Location.externalDbId (string)<br>Organization.externalDbId (string)<br>Contact.externalDbId (string)<br>ServiceAtLocation.externalDbId (string)<br> |
+| ID | b25571c6-f547-4ecf-ab3f-7890474b8a92 | Service.externalDbId (string)<br>Location.externalDbId (string)<br>Organization.externalDbId (string)<br>Contact.externalDbId (string)<br>ServiceAtLocation.externalDbId (string)<br> |
 
 # Physical Address Mapping
 PhysicallAddress entity can be mapped using below patterns. They must be delivered in one of those three forms.
