@@ -35,6 +35,7 @@ PhysicallAddress entity can be mapped using below patterns. They must be deliver
 A parsed data should respect all restrictions described below. If a part of the data does not apply to these rules, it should not be persisted. 
 <br>
 <br>
+
 | **Field** | **Restrictions** |
 |-----------|------------------|
 |Organization Name|not blank|
