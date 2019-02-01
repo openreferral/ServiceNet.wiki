@@ -31,6 +31,19 @@ PhysicallAddress entity can be mapped using below patterns. They must be deliver
 | Address<br>City, State 12342<br>Country | city = "City"<br>stateProvince = "State"<br>postalCode = "12341"<br>country = "Country"<br>address1 = "Address"<br>attention = null |
 | Address<br>Attention<br>City, State 12342<br>Country | city = "City"<br>stateProvince = "State"<br>postalCode = "12341"<br>country = "Country"<br>address1 = "Address"<br>attention = "Attention" |
 
+# Restrictions
+A parsed data should respect all restrictions described below. If a part of the data does not apply to these rules, it should not be persisted. 
+<br>
+<br>
+| **Field** | **Restrictions** |
+|-----------|------------------|
+|Organization Name|not blank|
+|Eligibility|not blank|
+|Address|not blank|
+|Contact Name|not blank|
+|Spoken Languages|not blank|
+|Phone|not blank|
+
 # Entitites relatonships
 * Organization is related to Locaton and Service
 * Each Language is related to Service and Location
