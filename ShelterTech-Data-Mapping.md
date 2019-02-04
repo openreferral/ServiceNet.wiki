@@ -42,7 +42,7 @@ ST_Organization.Address = SN_Organization.Location
 | interpretation_services | "Spanish"                                                                                                                                   | **ignore**                     |
 | long_description        | "Office Hours:\nMonday through Friday from 6:30am-1:00pm\nSaturday from 6:30am-12:00pm\nOffice closed first and third Monday of the month." | Service.description        |
 | name                    | "Job Placement"                                                                                                                             | Service.name               |
-| required_documents      | "No documentation required"                                                                                                                 | Service.docs               |
+| required_documents      | "No documentation required"                                                                                                                 | mapped to RequiredDocument.document, as an only element of Service.docs               |
 | url                     | "http://www.companywebsite.org/locationsStockton.html"                                                                                      | Service.url                |
 | verified_at             | "2018-01-03T21:39:14.414Z"                                                                                                                  | **ignore**                     |
 | wait_time               | "Numbers at 8:30, Food at 10:30", "Priority is given to disabled, seniors, families"                                                        | Service.waitTime           |
@@ -57,12 +57,12 @@ ST_Organization.Address = SN_Organization.Location
 |----------------|---------------------|-----------------------------------------------------------------|
 | id             | 626                 | Location.externalDbId                                           |
 | attention      | null                | PhysicalAddress.attention, PostalAddress.attention              |
-| address_1      | "1234 Ocean Avenue" | Location.name, PhysicalAddress.address1, PostalAddress.address1 |
+| address_1      | "1234 Ocean Avenue" | used to generate Location.name (address_1 + " - " + city + " (" + state + ")"), PhysicalAddress.address1, PostalAddress.address1 |
 | address_2      | "City Name"         | **ignore**                                                          |
 | address_3      | "CA"                | **ignore**                                                          |
 | address_4      | "12345"             | **ignore**                                                          |
-| city           | "City Name"         | PhysicalAddress.city, PostalAddress.city                        |
-| state_province | "CA"                | PhysicalAddress.stateProvince, PostalAddress.stateProvince      |
+| city           | "City Name"         | used to generate Location.name (address_1 + " - " + city + " (" + state + ")"), PhysicalAddress.city, PostalAddress.city                        |
+| state_province | "CA"                | used to generate Location.name (address_1 + " - " + city + " (" + state + ")"), PhysicalAddress.stateProvince, PostalAddress.stateProvince      |
 | postal_code    | "12345"             | PhysicalAddress.postalCode, PostalAddress.postalCode            |
 | country        | "USA"               | PhysicalAddress.country, PostalAddress.country                  |
 | latitude       | "38.123456"         | Location.latitude                                               |
