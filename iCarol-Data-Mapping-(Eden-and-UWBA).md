@@ -122,16 +122,16 @@ A parsed data should respect all restrictions described below. If a part of the 
 |agency.contactDetails.contact.number|not blank|phone.number|
 |agency.hours.day.dayOfWeek|not blank|openingHours.weekday|
 |agency.status|not blank|organization.active|
-|program.contactDetails.contact.line1|not blank||
-|program.contactDetails.contact.city|not blank||
-|program.contactDetails.contact.stateProvince|not blank||
-|program.contactDetails.contact.number|not blank||
-|program.hours.day.dayOfWeek|not blank||
-|program.eligibility|not blank||
-|site.contactDetails.contact.line1|not blank||
-|site.contactDetails.contact.city|not blank||
-|site.contactDetails.contact.stateProvince|not blank||
-|site.accessibility.disabled|not blank||
+|program.contactDetails.contact.line1|not blank|postalAddress.address1|
+|program.contactDetails.contact.city|not blank|postalAddress.city|
+|program.contactDetails.contact.stateProvince|not blank|postalAddress.stateProvince|
+|program.contactDetails.contact.number|not blank|phone.number|
+|program.hours.day.dayOfWeek|not blank|openingHours.weekday|
+|program.eligibility|not blank|eligibility.eligibility|
+|site.contactDetails.contact.line1|not blank|postalAddress.address1|
+|site.contactDetails.contact.city|not blank|postalAddress.city|
+|site.contactDetails.contact.stateProvince|not blank|postalAddress.stateProvince|
+|site.accessibility.disabled|not blank|accessibilityForDisabilities.accessibility|
 
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
