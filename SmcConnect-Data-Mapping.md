@@ -165,7 +165,7 @@ Data can be provided in .json files as well.
 # Entities relationships
 To ensure all required relationships between entities are set, each of them is listed below.<br>
 <br>
-* Each Language has a reference to the Service and Location
+* Each Language has a reference to the Service or Location
 * Eligibility has a reference to the Service
 * Each Phone has a reference to the Service
 * PhysicalAddress has a reference to the Location
@@ -174,7 +174,7 @@ To ensure all required relationships between entities are set, each of them is l
 * Organization has a reference to the Location and the Source Document
 * Each OpeningHours has a reference to the RegularSchedule
 * RegularSchedule has a reference to the Serivce or Location
-* Funding has a reference to the Service or Location
+* Funding has a reference to the Service or Organization
 * Each Contact has a reference to the Service or Organization
 * Each Program has a reference to the Organization
 * HolidaySchedule has reference to the Service or Location
