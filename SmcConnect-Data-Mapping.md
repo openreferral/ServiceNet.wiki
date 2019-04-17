@@ -30,7 +30,7 @@ Data can be provided in .json files as well.
 | email              | email@org.com                      | **ignored**                                            |
 | hours              | Monday-Friday, 9-11                | **ignored**                                            |
 | kind               | Other                              | **ignored**                                            |
-| languages          | French, Spanish                    | **ignored**                                            |
+| languages          | French, Spanish                    | Split by "," and each mapped to Language.language                                            |
 | market_name        | false                              | **ignored**                                            |
 | virtual            | false                              | **ignored**                                            |
 | website            | http://www.example.org             | **ignored**                                            |
