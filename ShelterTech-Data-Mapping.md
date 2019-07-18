@@ -80,16 +80,8 @@ ST_Organization.Address = SN_Organization.Location
 |----------------|---------------------|-----------------------------------------------------------------|
 |id              |626                  |**ignore**                                                       |
 |day             |"Wednesday" etc.     | Mapped to proper number of OpeningHours.weekday (assuming that possible values are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)                                             |
-|opens_at        |900                  |Formatted to "hh:mm" and set to OpeningHours.opensAt                                             |
-|closes_at       |1300                 |Formatted to "hh:mm" and set to OpeningHours.closesAt                                            |
-|open_time        |900                  |Formatted to "hh:mm" and set to OpeningHours.opensAt (if opens_at is empty)
-|
-|close_time       |1300                 |Formatted to "hh:mm" and set to OpeningHours.closesAt (if closes_at is empty)
-|
-|open_day             |"Wednesday" etc.     | **ignore**
-|
-|close_day             |"Wednesday" etc.     | **ignore**
-|
+|opens_at        |900                  |Formatted to "hh:mm" and set to OpeningHours.opensAt                                            |
+|closes_at       |1300                 |Formatted to "hh:mm" and set to OpeningHours.closesAt                                           |
 
 
 # Phone
