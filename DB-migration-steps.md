@@ -10,7 +10,7 @@ Creating an empty DB.
 `createdb --host RDSHOSTNAME --username "USERNAME" -W "ServiceNetCopy"`
 
 
-Load previously created DB dump to empty DB
+Load previously created DB dump to empty DB.
 
 `pg_restore --host RDSHOSTNAME --port 5432 --username "USERNAME" --dbname "ServiceNetCopy" --verbose "ServiceNet.backup"`
 
