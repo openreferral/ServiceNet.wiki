@@ -11,6 +11,7 @@ Healthleads data are provided in 11 .csv files. Files should be named as follows
 9. services_at_location.csv
 10. services_taxonomy.csv
 11. taxonomy.csv
+12. metadata.csv
 
 Data can be provided in .json files as well. 
 
@@ -107,6 +108,14 @@ Data can be provided in .json files as well.
 | name (sring) | Taxonomy Name | name (string) |
 | vocabulary (string) | Vocabulary | vocabulary (string) |
 | parent_name (string) | Parent Name | **ignored** |
+
+|
+|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| resource_id (sring) | a0jA000000CFbUAAAA | resourceId (string) |
+| last_action_date (string) | 2019-05-05T00:11:02.000Z | lastActionDate (ZonedDateTime) |
+| updated_by (string) | John Doe <johndoe@mail.org> | updatedBy (string) |
+| sn_primary_source (string) |  | **ignored** |
+| last_action_type (string) | Partial Update | lastActionType (ActionType) |
 
 # Entitites relatonships
 * Organization is related to Locaton (but it can be empty)
