@@ -115,7 +115,7 @@ Data can be provided in .json files as well.
 | resource_id (sring) | a0jA000000CFbUAAAA | resourceId (string) |
 | last_action_date (string) | 2019-05-05T00:11:02.000Z | lastActionDate (ZonedDateTime) |
 | updated_by (string) | John Doe <johndoe@mail.org> | updatedBy (string) |
-| sn_primary_source (string) |  | **ignored** |
+| sn_primary_source (string) | "" | **ignored** |
 | last_action_type (string) | Partial Update | lastActionType (ActionType) |
 
 # Entitites relatonships
