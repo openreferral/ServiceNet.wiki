@@ -19,7 +19,7 @@ By default, Dismissed should be false and information about it should be empty. 
 
 # Unmatching
 I achieved exemplary unmatching by changing the name in LAAC provider data from "HOUSING AUTHORITY OF THE COUNTY OF Commoncounty (ABCD)" to "Hospital for children".
-Now there are available 20 Organization matches and matches for mentioned organization provided by LAAC are lost. and no longer available.
+Now there are available 20 Organization matches and matches for mentioned organization provided by LAAC are lost and no longer available.
 
 # Rematching
 By uploading LAAC data with the Organization's name changed back to "HOUSING AUTHORITY OF THE COUNTY OF Commoncounty (ABCD)", I achieved rematching this Organization back to all of the Organizations with the same name.
