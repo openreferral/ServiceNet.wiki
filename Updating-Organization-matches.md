@@ -24,3 +24,12 @@ Now there are available 20 Organization matches and matches for mentioned organi
 # Rematching
 By uploading LAAC data with the Organization's name changed back to "HOUSING AUTHORITY OF THE COUNTY OF Commoncounty (ABCD)", I achieved rematching this Organization back to all of the Organizations with the same name.
 Differences that occur here are simple: since it's a new match, the ID and date of the match is also new. Dismiss information is empty by default.
+
+# Remarks
+In the ServiceNet, it is possible to hide Organizations on the UI when the user doesn't want or need to see them anymore. 
+This feature is available from the homepage as well as from multi/all record view by clicking "x" in the upper right of a match with the tooltip "Done with this record".
+Since this feature has no impact on Organization Match, **information about hidden Organizations is not displayed in Organization Matches entity**. A list of hidden Organizations is available from the upper user panel, "View Hidden Records" on username dropdown.
+
+# Data
+Data used for documenting Organization Matches behavior is available in private reposition:
+https://github.com/benetech/ServiceNetData/tree/master/OneRecord
