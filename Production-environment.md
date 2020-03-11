@@ -18,7 +18,7 @@ There are some optional variables, allowing the services to connect to external 
 * `SPRING_DATASOURCE_USERNAME`
 * `SPRING_DATASOURCE_PASSWORD`
 
-If some service is running out of memory, it's worth increasing heap size, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`
+If some service is running out of memory, it's worth increasing heap size, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`. I recommend to increase it for the backend service.
 
 The easiest way to set these variables on the Docker enviroment is to add them to other existing vars in the ServiceNetGateway/src/main/docker/app.yml file. 
 
