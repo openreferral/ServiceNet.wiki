@@ -1,5 +1,5 @@
 # Building project
-To build the project for production, the following command has to be executed for each service:
+To build the project for production, the following command has to be executed for each service (currently ServiceNet and ServiceNetGateway):
 ```bash
 ./mvnw package -Pprod jib:dockerBuild
 ```
@@ -26,4 +26,5 @@ As the app is available to be run on the Docker, the following command will comp
 ```bash
 docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
+If you are using an external PostgreSQL service, remove the container from app.yml
 
