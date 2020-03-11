@@ -19,7 +19,7 @@ There are some optional variables, allowing the services to connect to external 
 
 If some service is running out of memory, it's worth increasing heap size, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`
 
-The easiest way to set them on the Docker enviroment is to add them to other existing vars in the ServiceNetGateway/src/main/docker/app.yml file. 
+The easiest way to set these variables on the Docker enviroment is to add them to other existing vars in the ServiceNetGateway/src/main/docker/app.yml file. 
 
 # Deploying on server
 As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet and ServiceNetGateway), has to be executed:
