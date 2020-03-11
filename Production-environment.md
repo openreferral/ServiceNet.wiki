@@ -26,5 +26,5 @@ As the app is available to be run on the Docker, the following command will comp
 ```bash
 docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
-If you are using an external PostgreSQL service, remove the container from app.yml
+If you are using an external PostgreSQL service, remove the postgres container from app.yml
 
