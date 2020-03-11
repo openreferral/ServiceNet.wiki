@@ -33,3 +33,63 @@ Since this feature has no impact on Organization Match, **information about hidd
 # Data
 Data used for documenting Organization Matches behavior is available in private reposition:
 https://github.com/benetech/ServiceNetData/tree/master/OneRecord
+
+# Field comparison
+The following fields are compared when counting similarity:
+## Name
+The names are first normalized, then compared using FuzzySearch. The following number is returned depending on the type of similarity:
+- names are equal: 1.0
+- similar sorted initials: 0.1
+- similar initials: 0.2
+- similar sorted words: 0.95
+
+weight: 1.0
+## Alternate Name
+Alternate names are compared using the same algorithm as names.
+
+weight: 0.5
+## Description
+Returns the Longest common subsequence of normalized descriptions divided by the length of the longer one.
+
+weight: 0.1
+## Email
+The following number is returned:
+- different domains: 0
+- the same domain: 0.01
+- normalized mails are equal: 0.9
+- mails are equal: 1.0
+
+weight: 0.1
+## Url
+The following number is returned:
+- normalized, upper-case urls are equal: 0.95
+- normalized urls are equal: 1.0
+
+weight: 0.1
+## Years incorporated
+The following number is returned:
+- dates are equal: 1.0
+- months are equal: 0.8
+- years are equal: 0.2
+
+weight: 0.4
+## Location
+If any of the above fields are similar or the "alwaysCompareLocation" flag is enabled, the locations are compared by straight line distance:
+- level 1 distance (100 meters): 1.0
+- level 2 distance (500 meters): 0.8
+- level 3 distance (1000 meters): 0.4
+- locations are in the same city or zipcode: 0.1
+
+The highest similarity out of all locations is returned.
+
+weight: 0.9
+
+### Configuration
+All of the above numbers can be configured in application.yml (key: similarity-ratio)
+
+### MatchSimilarity table
+The results of that comparison are saved to MatchSimilarity table which has the following fields:
+* similarity - the match similarity (decimal 0.00-1.00)
+* resource_class - either 'Organization' or 'Location'
+* field_name - name of the compared field (Name, Description, Url etc.)
+* organization_match_id - id of the organization match
