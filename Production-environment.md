@@ -12,7 +12,8 @@ The application requires some confidential data that needs to be set:
 * `FEEDBACK_RECEIVER_ADDRESS` - the email address used to receive feedback, defaults to feedback@benetech.org
 * `SENDGRID_API_KEY` - Sendgrid API key
 
-There are some optional variables, allowing the services to connect to external PostgreSQL:
+There are some optional variables, allowing the services to connect to external PostgreSQL or MongoDB:
+* `SPRING_DATA_MONGODB_URI=mongodb://hostname:port/serviceNet`
 * `SPRING_DATASOURCE_URL=jdbc:postgresql://hostname:port/dbname`
 * `SPRING_DATASOURCE_USERNAME`
 * `SPRING_DATASOURCE_PASSWORD`
@@ -26,5 +27,5 @@ As the app is available to be run on the Docker, the following command will comp
 ```bash
 docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
-If you are using an external PostgreSQL instance, remove the postgres container from app.yml
+If you are using an external PostgreSQL or MongoDB instance, remove the corresponding container from app.yml
 
