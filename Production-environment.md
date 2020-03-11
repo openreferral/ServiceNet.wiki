@@ -12,6 +12,12 @@ The application requires some confidential data that needs to be set:
 * `FEEDBACK_RECEIVER_ADDRESS` - the email address used to receive feedback, defaults to feedback@benetech.org
 * `SENDGRID_API_KEY` - Sendgrid API key
 
+There are some optional variables, allowing the services to connect to external PostgreSQL:
+* `SPRING_DATASOURCE_URL=jdbc:postgresql://hostname:port/dbname`
+* `SPRING_DATASOURCE_USERNAME`
+* `SPRING_DATASOURCE_PASSWORD`
+If some service is running out of memory, it's worth adding `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`
+
 The easiest way to set them on the Docker enviroment is to add them to other existing vars in the ServiceNetGateway/src/main/docker/app.yml file. 
 
 # Deploying on server
