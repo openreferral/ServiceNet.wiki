@@ -1,7 +1,7 @@
 # Building project
-To build the project for production, the following command has to be executed for each service (currently ServiceNet and ServiceNetGateway):
+To build the project for production, the following command has to be executed for each service (currently ServiceNet, ServiceNetAuth and ServiceNetGateway):
 ```bash
-./mvnw package -Pprod jib:dockerBuild
+./mvnw package -Pprod jib:dockerBuild -DskipTests
 ```
 
 # Environment variables
@@ -23,7 +23,7 @@ If some service is running out of memory, it's worth increasing heap size, for e
 The easiest way to set these variables on the Docker enviroment is to add them to other existing vars (servicenet-app) in the ServiceNetGateway/src/main/docker/app.yml file. 
 
 # Deploying on server
-As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet and ServiceNetGateway), has to be executed:
+As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet, ServiceNetAuth and ServiceNetGateway), has to be executed:
 ```bash
 docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
