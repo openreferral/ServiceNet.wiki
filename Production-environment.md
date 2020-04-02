@@ -19,7 +19,7 @@ There are some optional environment variables, allowing the services to connect 
 * `POSTGRES_PORT` - Port of the PostgreSQL instance (default: 5432)
 * `POSTGRES_USERNAME` - Postgres username
 * `POSTGRES_PASSWORD` - Postgres password
-* `POSTGRES_DB` - Postgres database name. If using an external Postgres instance, please create 'uuid-ossp' extension aswell as 'auth' and 'gateway' schemas in this database
+* `POSTGRES_DB` - Postgres database name (default: ServiceNet). If using an external Postgres instance, please create 'uuid-ossp' extension aswell as 'auth' and 'gateway' schemas in this database
 * `MONGODB_HOST` - MongoDB host
 * `MONGODB_PORT` - MongoDB port
 * `MONGODB_DB` - MongoDB database name
