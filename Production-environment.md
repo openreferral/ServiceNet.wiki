@@ -5,22 +5,26 @@ To build the project for production, the following command has to be executed fo
 ```
 
 # Environment variables
-The application requires some confidential data that needs to be set:
+The application requires some confidential data that needs to be set via environment variables:
 * `GOOGLE_API_KEY` - key for accessing the Google API
 * `EDEN_API_KEY` - key for collecting the data for Eden, through the ICarol API
 * `UWBA_API_KEY` - key for collecting the data for UWBA, through the ICarol API
 * `FEEDBACK_RECEIVER_ADDRESS` - the email address used to receive feedback, defaults to feedback@benetech.org
 * `SENDGRID_API_KEY` - Sendgrid API key
+* `JHIPSTER_OAUTH2_CLIENT_SECRET` - A secret used internally by the microservices to communicate with each other. Since it can be used to obtain access tokens, it's worth setting a strong secret.
+* `SPRING_OAUTH2_CLIENT_SECRET` - A secret used internally by the microservices to validate tokens. Since it can be used to obtain access tokens, it's worth setting a strong secret.
 
-There are some optional variables, allowing the services to connect to external PostgreSQL or MongoDB:
-* `SPRING_DATA_MONGODB_URI=mongodb://hostname:port/serviceNet`
-* `SPRING_DATASOURCE_URL=jdbc:postgresql://hostname:port/dbname`
-* `SPRING_DATASOURCE_USERNAME`
-* `SPRING_DATASOURCE_PASSWORD`
+There are some optional environment variables, allowing the services to connect to external PostgreSQL or MongoDB:
+* `POSTGRES_HOST` - Hostname of the PostgreSQL instance
+* `POSTGRES_PORT` - Port of the PostgreSQL instance (default: 5432)
+* `POSTGRES_USERNAME` - Postgres username
+* `POSTGRES_PASSWORD` - Postgres password
+* `POSTGRES_DB` - Postgres database name. If using an external Postgres instance, please create 'uuid-ossp' extension aswell as 'auth' and 'gateway' schemas in this database
+* `MONGODB_HOST` - MongoDB host
+* `MONGODB_PORT` - MongoDB port
+* `MONGODB_DB` - MongoDB database name
 
-If some service is running out of memory, it's worth increasing heap size, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`. I recommend to increase it for the backend service.
-
-The easiest way to set these variables on the Docker enviroment is to add them to other existing vars (servicenet-app) in the ServiceNetGateway/src/main/docker/app.yml file. 
+If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`. 
 
 # Deploying on server
 As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet, ServiceNetAuth and ServiceNetGateway), has to be executed:
@@ -28,4 +32,3 @@ As the app is available to be run on the Docker, the following command will comp
 docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
 If you are using an external PostgreSQL or MongoDB instance, remove the corresponding container from app.yml
-
