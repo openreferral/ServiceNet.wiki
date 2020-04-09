@@ -44,10 +44,20 @@ The names are first normalized, then compared using FuzzySearch. The following n
 - similar sorted words: 0.95
 
 weight: 1.0
+
 ## Alternate Name
 Alternate names are compared using the same algorithm as names.
 
 weight: 0.5
+
+### Additional note for Name and Alternate name
+Both fields are mandatory for organizations matching. Of course, the name is more important. Unfortunately, the same names can be misspelled, or simply differ in words order, letters capitalizations etc. There are already several algorithms that are comparing strings in terms of similarity. Each of them uses a quite different approach, so a combination of at least two of them would be a good solution (if computing memory and time required for comparing those values would allow it to work efficiently). A quick overview of the most popular algorithms for such matches can be found on below blogs:
+
+http://ntz-develop.blogspot.com/
+https://www.rosette.com/blog/overview-fuzzy-name-matching-techniques/
+
+The most common algorithms are using [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance), so there are already implemented libraries for matching strings this way ([like this](https://github.com/xdrop/fuzzywuzzy)), which might save time on implementing them, but to rely on external solutions, we'd have to test them well instead. It's important to verify if the selected algorithm takes into consideration that the order of could be omitted. If it doesn't we should probably sort those words in alphabetical order before comparing them. Also, we should manually create possible shortcuts of Organizations names, as the algorithms themselves won't match it.
+
 ## Description
 Returns the Longest common subsequence of normalized descriptions divided by the length of the longer one.
 
@@ -83,6 +93,9 @@ If any of the above fields are similar or the "alwaysCompareLocation" flag is en
 The highest similarity out of all locations is returned.
 
 weight: 0.9
+
+### Additional note for Location:
+Address of two localisations could be really accurate for the matching algorithm if Google Maps API would be used. As known, Google Maps can return geographic coordinates, even if the address is misspelled, or only the part of the data is provided. [Geocoding](https://developers.google.com/maps/documentation/geocoding/start) is used for extracting coordinates from string address, and [Distance Matrix](https://developers.google.com/maps/documentation/distance-matrix/start) is used to compare the distance between them.
 
 ### Configuration
 All of the above numbers can be configured in application.yml (key: similarity-ratio)
