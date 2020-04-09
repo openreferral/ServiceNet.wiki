@@ -97,10 +97,10 @@ weight: 0.9
 ### Additional note for Location:
 Address of two localisations could be really accurate for the matching algorithm if Google Maps API would be used. As known, Google Maps can return geographic coordinates, even if the address is misspelled, or only the part of the data is provided. [Geocoding](https://developers.google.com/maps/documentation/geocoding/start) is used for extracting coordinates from string address, and [Distance Matrix](https://developers.google.com/maps/documentation/distance-matrix/start) is used to compare the distance between them.
 
-### Configuration
+## Configuration
 All of the above numbers can be configured in application.yml (key: similarity-ratio)
 
-### MatchSimilarity table
+## MatchSimilarity table
 The results of that comparison are saved to MatchSimilarity table which has the following fields:
 * similarity - the match similarity (decimal 0.00-1.00)
 * resource_class - either 'Organization' or 'Location'
