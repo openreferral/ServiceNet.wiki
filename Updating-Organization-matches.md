@@ -51,7 +51,7 @@ Alternate names are compared using the same algorithm as names.
 weight: 0.5
 
 ### Additional note for Name and Alternate name
-Both fields are mandatory for organizations matching. Of course, the name is more important. Unfortunately, the same names can be misspelled, or simply differ in words order, letters capitalizations etc. There are already several algorithms that are comparing strings in terms of similarity. Each of them uses a quite different approach, so a combination of at least two of them would be a good solution (if computing memory and time required for comparing those values would allow it to work efficiently). A quick overview of the most popular algorithms for such matches can be found on below blogs:
+Both fields are mandatory for organizations matching. Of course, the name is more important. Unfortunately, the same names can be misspelled, or simply differ in words order, letters capitalizations etc. A quick overview of the most popular algorithms for such matches can be found on below blogs:
 
 http://ntz-develop.blogspot.com/
 https://www.rosette.com/blog/overview-fuzzy-name-matching-techniques/
@@ -95,7 +95,7 @@ The highest similarity out of all locations is returned.
 weight: 0.9
 
 ### Additional note for Location:
-Address of two localisations could be really accurate for the matching algorithm if Google Maps API would be used. As known, Google Maps can return geographic coordinates, even if the address is misspelled, or only the part of the data is provided. [Geocoding](https://developers.google.com/maps/documentation/geocoding/start) is used for extracting coordinates from string address, and [Distance Matrix](https://developers.google.com/maps/documentation/distance-matrix/start) is used to compare the distance between them.
+Address of two localisations could be really accurate for the matching algorithm when Google Maps API is used. As known, Google Maps can return geographic coordinates, even if the address is misspelled, or only the part of the data is provided. [Geocoding](https://developers.google.com/maps/documentation/geocoding/start) is used for extracting coordinates from string address, and [Distance Matrix](https://developers.google.com/maps/documentation/distance-matrix/start) is used to compare the distance between them.
 
 ## Configuration
 All of the above numbers can be configured in application.yml (key: similarity-ratio)
