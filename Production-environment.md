@@ -31,4 +31,4 @@ docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 ```
 If you are using an external PostgreSQL or MongoDB instance, remove the corresponding container from app.yml to save resources.
 
-If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx3072m -Xms1536m`. 
+If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx2048m -Xms1024m`. 
