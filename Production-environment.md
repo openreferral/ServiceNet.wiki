@@ -24,6 +24,9 @@ There are some optional environment variables, allowing the services to connect 
 * `MONGODB_PORT` - MongoDB port
 * `MONGODB_DB` - MongoDB database name
 
+Docker tag overwrite:
+* `SN_VERSION_TAG` - It is being used to overwrite default Docker tag (`dev`) inside `app-docker-registry.yml`. Thus, it is mostly being used with the Docker Swarm setup.
+
 # Deploying on server
 As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet, ServiceNetAuth and ServiceNetGateway), has to be executed:
 ```bash
@@ -34,7 +37,7 @@ If you are using an external PostgreSQL or MongoDB instance, remove the correspo
 If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx2048m -Xms1024m`. 
 
 # Deploying with Docker Swarm
-1. Prepare your environment variables inside `.env` from **ServiceNetGateway** repo.
+1. Prepare your environment variables inside `.env` from **ServiceNetGateway** repo. Edit `SN_VERSION_TAG` env variable if you want to base setup on different Docker image tag than `dev`.
 
 2. Initiate Docker Swarm:
 ```bash
