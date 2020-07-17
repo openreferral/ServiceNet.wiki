@@ -32,3 +32,15 @@ docker-compose -f ServiceNetGateway/src/main/docker/app.yml up -d
 If you are using an external PostgreSQL or MongoDB instance, remove the corresponding container from app.yml to save resources.
 
 If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx2048m -Xms1024m`. 
+
+# Deploying with Docker Swarm
+1. Prepare your environment variables inside `.env` from **ServiceNetGateway** repo.
+
+2. Initiate Docker Swarm:
+```bash
+docker swarm init
+```
+3. Run the registry-based setup with Swarm inside **ServiceNetGateway** directory. `docker-compose` command is being used only as a pre-processor of a `.env`:
+```bash
+docker stack deploy -c <(docker-compose -f src/main/docker/app-docker-registry.yml config) sn
+```
