@@ -43,15 +43,21 @@ If you are using an external PostgreSQL or MongoDB instance, remove the correspo
 
 If some service is running out of memory, it's possible to increase heap size by modifying java options in app.yml, for example: `_JAVA_OPTIONS=-Xmx2048m -Xms1024m`. 
 
-# Deploying with Docker Swarm
-1. Prepare your environment variables inside `.env` from **ServiceNetGateway** repo. 
+# Deploying with Docker Swarm (with ServiceNetGateway repo)
+_Essentially only two files from ServiceNetGateway repo are needed - `template.env` and `app-docker-registry.yml`_
+
+1. Create your own `.env` from template.env
+```bash
+cp template.env .env
+```
+2. Prepare your environment variables inside `.env`
       - Edit `SN_VERSION_TAG` env variable if you want to base setup on different Docker image tag than `dev`. (`latest` tag for production setup)
       - Change `SPRING_PROFILES_ACTIVE` in `.env` to '_prod,swagger_' if you run prod environment.
-2. Initiate Docker Swarm:
+3. Initiate Docker Swarm:
 ```bash
 docker swarm init
 ```
-3. Run the registry-based setup with Swarm inside **ServiceNetGateway** directory. `docker-compose` command is being used only as a pre-processor of a `.env`:
+4. Run the registry-based docker-compose setup with Swarm. `docker-compose` command is being used only as a pre-processor of a `.env`. Run inside **ServiceNetGateway** directory:
 ```bash
 docker stack deploy -c <(docker-compose -f src/main/docker/app-docker-registry.yml config) sn
 ```
