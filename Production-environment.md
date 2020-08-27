@@ -30,6 +30,11 @@ Docker tag overwrite:
 Spring profile:
 * `SPRING_PROFILES_ACTIVE` - Spring Profile env variable.
 
+Sentry.io setup: Sentry.io setup. Set sentry.io token in SENTRY_DSN, and server env name in SENTRY_ENVIRONMENT.
+# If SENTRY_DSN env is empty, the Sentry.io won't run.
+* `SENTRY_DSN` - should contain sentry.io account token. if it is empty, the sentry.io component won't run.
+* `SENTRY_ENVIRONMENT` - used to distinguish the environment in error reporting. used to tag error reports on sentry.io based on the environment. we can use e.g. 'prod', 'dev' depending on the server.
+
 # Deploying on server
 As the app is available to be run on the Docker, the following command will compose all required containers (PostgreSQL, MongoDB, Consul, Consul config loader, ServiceNet, ServiceNetAuth and ServiceNetGateway), has to be executed:
 ```bash
