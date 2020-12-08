@@ -1,5 +1,8 @@
 Definition of Done (DoD) is an agreed upon set of items that must be completed before a project or user story can be considered complete. It is applied consistently and serves as an official gate separating things from being “in progress” to “done.”
 
+
+Service Net DoD:
+
 1. Development: The functionality described in the story was implemented (or bug fixed) according to the provided acceptance criteria or reproduction steps.
 
 2. Development: Automated unit tests were added for the core business features at the minimum.
