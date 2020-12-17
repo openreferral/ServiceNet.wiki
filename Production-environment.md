@@ -13,6 +13,11 @@ The application requires some confidential data that needs to be set via environ
 * `SENDGRID_API_KEY` - Sendgrid API key
 * `JHIPSTER_OAUTH2_CLIENT_SECRET` - A secret used internally by the microservices to communicate with each other. Since it can be used to obtain access tokens, it's worth setting a strong secret.
 * `SPRING_OAUTH2_CLIENT_SECRET` - A secret used internally by the microservices to validate tokens. Since it can be used to obtain access tokens, it's worth setting a strong secret.
+* `TWILIO_ACCOUNT_SID` - Account SID provided by Twilio
+* `TWILIO_AUTH_TOKEN` - Auth Token provided by Twilio
+* `TWILIO_PHONE_NUMBER` - Phone number used to send out messages
+* `RECAPTCHA_SITE_KEY` - the key used to identify the reCAPTCHA site
+* `RECAPTCHA_SECRET_KEY`- the key used on the backend to verify captchas with Google
 
 There are some optional environment variables, allowing the services to connect to external PostgreSQL or MongoDB:
 * `POSTGRES_HOST` - Hostname of the PostgreSQL instance
