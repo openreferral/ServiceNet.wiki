@@ -16,7 +16,7 @@ The application requires some confidential data that needs to be set via environ
 * `TWILIO_ACCOUNT_SID` - Account SID provided by Twilio
 * `TWILIO_AUTH_TOKEN` - Auth Token provided by Twilio
 * `TWILIO_PHONE_NUMBER` - Phone number used to send out messages
-* `RECAPTCHA_SITE_KEY` - the key used to identify the reCAPTCHA site
+* `RECAPTCHA_SITE_KEY` - the key used to identify the reCAPTCHA site. Please make sure that the site includes your domain name.
 * `RECAPTCHA_SECRET_KEY`- the key used on the backend to verify captchas with Google
 
 There are some optional environment variables, allowing the services to connect to external PostgreSQL or MongoDB:
