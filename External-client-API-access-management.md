@@ -13,8 +13,10 @@ In order to create a client:
 
 ### Client authentication:
 The client can then authenticate himself by issuing a POST request to /oauth/token endpoint like so:
-http(s)://clientName:secret@host:port/services/servicenetauth/oauth/token?grant_type=client_credentials&scope=external
+`http(s)://clientName:secret@host:port/services/servicenetauth/oauth/token?grant_type=client_credentials&scope=external`
+
 This request will return the token in the response body.
 
 The acquired token can be used to access the API by adding a request cookie header:
-Cookie: access_token="your_token"
+
+`Cookie: access_token="your_token"`
